@@ -77,3 +77,12 @@ repos:
     rev: "v0.11.0.1"
     hooks:
       - id: shellcheck
+
+  - repo: local
+    hooks:
+      - id: check-ruff-version
+        name: check ruff version matches uv.lock
+        entry: python scripts/check_ruff_version.py
+        language: python
+        files: ^(\.pre-commit-config\.yaml|pyproject\.toml|uv\.lock|scripts/check_ruff_version\.py)$
+        pass_filenames: false
